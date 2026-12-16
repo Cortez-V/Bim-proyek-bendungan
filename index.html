@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIM 3D AR Viewer (Skala 1:1)</title>
+  <!-- Memuat komponen Google model-viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; background-color: #f4f4f4; font-family: sans-serif; }
+    model-viewer { width: 100vw; height: 100vh; }
+    #ar-button {
+      background-color: #0066cc; color: white; border: none; border-radius: 8px;
+      padding: 14px 24px; font-size: 16px; font-weight: bold;
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ar-scale="fixed" mengunci model pada skala 1:1 sesuai ukuran asli (meter) -->
+  <model-viewer 
+    src="model.glb" 
+    ios-src="model.usdz" 
+    ar 
+    ar-modes="webxr scene-viewer quick-look" 
+    ar-scale="fixed" 
+    camera-controls 
+    shadow-intensity="1" 
+    alt="Model BIM 3D">
+    
+    <button slot="ar-button" id="ar-button">
+      Lihat di Ruang Nyata (AR 1:1)
+    </button>
+  </model-viewer>
+
+</body>
+</html>
